@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中国软件破解联盟论坛_软件逆向与安全分析社区_破解技术交流与工具分享</title>
+  <meta name="description" content="中国软件破解联盟论坛聚焦软件逆向工程、安全分析与破解技术交流，提供逆向工具分享、脱壳教程、漏洞分析、样本讨论等具体条目，适合安全研究员与逆向爱好者。">
+  <meta name="keywords" content="软件逆向工程,脱壳教程,逆向工具,漏洞分析,安全研究">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elev: #161a22;
+      --bg-panel: #1b2029;
+      --bg-card: #1f2530;
+      --border: #2a3140;
+      --border-soft: #232a37;
+      --text: #e6e9ef;
+      --text-mid: #a3adc2;
+      --text-soft: #7a8499;
+      --accent: #4f8cff;
+      --accent-2: #34d399;
+      --accent-3: #f59e0b;
+      --danger: #f87171;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 6px 24px rgba(0,0,0,.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --header-h: 58px;
+      --notice-h: 38px;
+      --sticky-offset: calc(var(--header-h) + var(--notice-h) + 12px);
+      --container: 1360px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .5em; }
+    h1 { font-size: 30px; letter-spacing: -.5px; }
+    h2 { font-size: 21px; }
+    h3 { font-size: 17px; }
+    p { margin: 0 0 1em; }
+    ul { margin: 0; padding-left: 1.2em; }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* 公告条 */
+    .notice-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--notice-h);
+      background: linear-gradient(90deg, #17324f, #1b3a2e 60%, #3a2a12);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: #cfe0ff;
+      overflow: hidden;
+    }
+    .notice-bar .container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .notice-tag {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #071022;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .5px;
+    }
+    .notice-bar a { color: #dbeaff; font-weight: 600; }
+    .notice-scroll { overflow: hidden; text-overflow: ellipsis; }
+
+    /* 页头 */
+    .site-header {
+      position: sticky;
+      top: var(--notice-h);
+      z-index: 90;
+      height: var(--header-h);
+      background: rgba(15,17,21,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-header .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: conic-gradient(from 210deg, #4f8cff, #34d399, #f59e0b, #4f8cff);
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: .3px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .main-nav { display: flex; gap: 4px; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a {
+      color: var(--text-mid);
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .main-nav a:hover { color: var(--text); background: var(--bg-panel); text-decoration: none; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #06132b; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box input {
+      width: 180px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-feedback {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-mid);
+      display: none;
+      z-index: 30;
+    }
+    .search-feedback.show { display: block; }
+
+    /* 首屏 */
+    .hero {
+      padding: 48px 0 36px;
+      background:
+        radial-gradient(900px 340px at 82% -10%, rgba(79,140,255,.18), transparent 60%),
+        radial-gradient(700px 300px at 10% 0%, rgba(52,211,153,.10), transparent 55%),
+        var(--bg);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border: 1px solid rgba(52,211,153,.35);
+      border-radius: 999px;
+      background: rgba(52,211,153,.08);
+    }
+    .hero h1 { font-size: 38px; line-height: 1.18; margin-bottom: 14px; letter-spacing: -1px; }
+    .hero-desc { color: var(--text-mid); font-size: 16px; max-width: 640px; margin-bottom: 22px; }
+    .hero-stats { display: flex; gap: 26px; margin-bottom: 24px; flex-wrap: wrap; }
+    .hero-stat strong { display: block; font-size: 22px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .hero-stat span { font-size: 12px; color: var(--text-soft); letter-spacing: .4px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-visual {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .terminal-head { display: flex; gap: 6px; margin-bottom: 12px; }
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; background: #3a4considered; background: #394253; }
+    .terminal-dot.red { background: #f87171; }
+    .terminal-dot.yellow { background: #f59e0b; }
+    .terminal-dot.green { background: #34d399; }
+    .terminal-body {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #b9c4d8;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .terminal-body .c-key { color: #4f8cff; }
+    .terminal-body .c-str { color: #34d399; }
+    .terminal-body .c-cmt { color: #63708a; }
+    .terminal-body .c-warn { color: #f59e0b; }
+
+    /* 布局 */
+    .layout-portal {
+      display: grid;
+      grid-template-columns: 178px minmax(0, 1fr) 268px;
+      gap: 26px;
+      padding: 34px 0 10px;
+      align-items: start;
+    }
+    .layout-portal > .col-left { position: sticky; top: var(--sticky-offset); }
+    .col-left, .col-right { font-size: 13.5px; }
+    .side-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .side-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      color: var(--text-soft); text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .channel-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+    .channel-list a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--text-mid);
+      font-size: 13.5px;
+    }
+    .channel-list a:hover { background: var(--bg-card); color: var(--text); text-decoration: none; }
+    .channel-count { font-size: 11px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+    .hot-list { list-style: none; padding: 0; margin: 0; counter-reset: hot; }
+    .hot-list li {
+      counter-increment: hot;
+      display: flex; gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+    .hot-list li:last-child { border-bottom: 0; }
+    .hot-list li::before {
+      content: counter(hot);
+      flex: 0 0 18px;
+      height: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+      border-radius: 4px;
+      display: grid; place-items: center;
+      background: var(--bg-card);
+    }
+    .hot-list li:nth-child(1)::before { background: var(--accent); color: #06132b; }
+    .hot-list li:nth-child(2)::before { background: var(--accent-2); color: #06132b; }
+    .hot-list li:nth-child(3)::before { background: var(--accent-3); color: #2a1a00; }
+
+    .section { margin-bottom: 38px; scroll-margin-top: var(--sticky-offset); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .section-head h2 { margin: 0; }
+    .section-sub { color: var(--text-soft); font-size: 13px; }
+    .section-lead { color: var(--text-mid); margin-bottom: 18px; max-width: 78ch; }
+
+    /* 概览 */
+    .overview-text { color: var(--text-mid); font-size: 15px; line-height: 1.85; }
+    .overview-text strong { color: var(--text); }
+
+    /* 精选卡片 */
+    .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .18s, transform .18s;
+    }
+    .content-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .content-card img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: var(--bg-elev); }
+    .card-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+    .tag.accent { background: rgba(79,140,255,.14); border-color: rgba(79,140,255,.4); color: #a8c6ff; }
+    .tag.green { background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.35); color: #8ff0c8; }
+    .tag.amber { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.35); color: #ffd48a; }
+    .card-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-soft); border-top: 1px solid var(--border-soft); padding-top: 9px; }
+    .card-meta .heat { color: var(--accent-3); font-weight: 600; }
+
+    /* 更新流 */
+    .update-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+    .update-item {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .update-item:last-child { border-bottom: 0; }
+    .update-time { font-size: 12px; color: var(--text-soft); font-family: var(--mono); white-space: nowrap; }
+    .update-main { min-width: 0; }
+    .update-name { font-weight: 600; color: var(--text); }
+    .update-name a { color: var(--text); }
+    .update-summary { font-size: 13px; color: var(--text-mid); }
+    .update-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--border-soft); color: var(--text-mid); white-space: nowrap; }
+    .update-badge.new { color: var(--accent-2); border-color: rgba(52,211,153,.35); }
+
+    /* 分类入口 */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .cat-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      color: var(--text);
+      display: block;
+    }
+    .cat-item:hover { border-color: var(--accent); background: var(--bg-card); text-decoration: none; }
+    .cat-item strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+    .cat-item span { font-size: 12px; color: var(--text-soft); }
+
+    /* 深度解析 */
+    .deep-dive {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+    .deep-dive h2 { margin-bottom: 6px; }
+    .deep-dive h3 { margin-top: 24px; color: var(--text); font-size: 16.5px; }
+    .deep-dive h3:first-of-type { margin-top: 12px; }
+    .deep-dive p, .deep-dive li { color: var(--text-mid); font-size: 14.5px; line-height: 1.85; }
+    .deep-dive ul { margin-bottom: 1em; }
+    .deep-dive li { margin-bottom: .35em; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    .compare-table th { color: var(--text); font-weight: 700; background: var(--bg-elev); }
+    .compare-table td { color: var(--text-mid); }
+
+    /* 体验指南 步骤 */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: relative;
+    }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--accent);
+      color: #06132b;
+      font-weight: 800; font-size: 13px;
+      display: grid; place-items: center;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 14.5px; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--text-mid); margin: 0; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    details {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+    }
+    details[open] { border-color: var(--accent); }
+    summary {
+      cursor: pointer;
+      padding: 13px 0;
+      font-weight: 600;
+      font-size: 14.5px;
+      list-style: none;
+      display: flex; justify-content: space-between; gap: 12px;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 18px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    .faq-answer { padding: 0 0 14px; color: var(--text-mid); font-size: 13.5px; line-height: 1.8; }
+
+    /* 评论 */
+    .comment-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .comment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+    }
+    .comment-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .comment-user { font-weight: 700; font-size: 13px; color: var(--text); }
+    .comment-time { font-size: 11px; color: var(--text-soft); font-family: var(--mono); }
+    .comment-body { font-size: 13px; color: var(--text-mid); line-height: 1.7; margin: 0; }
+
+    /* 资讯 */
+    .news-list { display: flex; flex-direction: column; gap: 12px; }
+    .news-item {
+      display: grid;
+      grid-template-columns: 110px minmax(0,1fr);
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .news-item img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 11/8; }
+    .news-body { padding: 12px 14px 12px 0; }
+    .news-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .news-date { font-size: 11.5px; color: var(--text-soft); font-family: var(--mono); margin-bottom: 6px; }
+    .news-summary { font-size: 13px; color: var(--text-mid); margin: 0; }
+
+    /* 相关推荐 标签索引 */
+    .tag-index { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-index a {
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+    }
+    .tag-index a:hover { border-color: var(--accent); color: var(--text); text-decoration: none; }
+
+    /* 榜单 */
+    .rank-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .rank-table th, .rank-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border-soft); }
+    .rank-table th { color: var(--text-soft); font-weight: 600; font-size: 12px; letter-spacing: .5px; }
+    .rank-table td { color: var(--text-mid); }
+    .rank-table tr:last-child td { border-bottom: 0; }
+    .rank-no { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    /* 页脚 */
+    .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 40px 0 26px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 28px; }
+    .footer-brand .brand { margin-bottom: 12px; }
+    .footer-desc { font-size: 13px; color: var(--text-soft); max-width: 34ch; line-height: 1.8; }
+    .footer-col h4 { font-size: 13px; color: var(--text); margin-bottom: 10px; letter-spacing: .5px; }
+    .footer-col ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .footer-col a { color: var(--text-soft); font-size: 13px; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-soft);
+    }
+
+    @media (max-width: 1024px) {
+      .layout-portal { grid-template-columns: minmax(0,1fr) 260px; }
+      .layout-portal > .col-left { position: static; grid-column: 1 / -1; }
+      .layout-portal > .col-left .side-panel { margin-bottom: 0; }
+      .channel-list { flex-direction: row; flex-wrap: wrap; }
+      .channel-list a { background: var(--bg-card); }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { font-size: 32px; }
+      .card-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .cat-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 740px) {
+      .layout-portal { grid-template-columns: 1fr; }
+      .layout-portal > .col-right { grid-column: 1 / -1; }
+      .col-right .side-panel { margin-bottom: 0; }
+      .search-box { display: none; }
+      .hero { padding: 32px 0 26px; }
+      .hero h1 { font-size: 27px; }
+      .hero-stats { gap: 18px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .comment-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .update-item { grid-template-columns: 1fr; gap: 4px; }
+      .news-item { grid-template-columns: 1fr; }
+      .news-body { padding: 0 14px 14px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+      .deep-dive { padding: 18px; }
+      .main-nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .content-card { transition: none; }
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+  <!-- 吸顶公告条 -->
+  <div class="notice-bar" role="region" aria-label="站内公告">
+    <div class="container">
+      <span class="notice-tag">公告</span>
+      <span class="notice-scroll">11 月 25 日新增 12 份逆向分析报告与 3 个脱壳脚本，<a href="/#updates">查看更新明细 →</a></span>
+    </div>
+  </div>
+
+  <!-- 吸顶页头 -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/#top" aria-label="中国软件破解联盟论坛首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="#06132b" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8 12l2.5 2.5L16 9" stroke="#06132b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">中国软件破解联盟论坛</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/#overview">领域概览</a>
+        <a href="/#featured">精选条目</a>
+        <a href="/#updates">最新更新</a>
+        <a href="/#categories">分类入口</a>
+        <a href="/#deepdive">深度解析</a>
+        <a href="/#guide">体验指南</a>
+        <a href="/#faq">常见问答</a>
+        <a href="/#comments">社区评论</a>
+        <a href="/#news">相关资讯</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-box" role="search" onsubmit="return false;">
+          <label for="site-search" class="sr-only">站内搜索</label>
+          <input id="site-search" type="search" placeholder="搜索条目 / 工具 / 教程" autocomplete="off">
+          <div class="search-feedback" id="search-feedback" role="status" aria-live="polite"></div>
+        </form>
+        <a class="btn btn-primary" href="/#featured">进入板块</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">逆向工程 · 安全分析 · 工具链</span>
+          <h1 id="hero-title">中国软件破解联盟论坛</h1>
+          <p class="hero-desc">聚焦软件逆向工程与安全分析的技术社区，沉淀脱壳脚本、静态与动态分析笔记、漏洞复现记录，以及 PE、ELF、Mach-O 样本讨论，帮助研究者把零散经验串成可复用的分析路径。</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>18,426</strong><span>分析条目</span></div>
+            <div class="hero-stat"><strong>2,310</strong><span>逆向脚本</span></div>
+            <div class="hero-stat"><strong>11 月 25 日</strong><span>最近更新</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/#featured">浏览精选条目</a>
+            <a class="btn" href="/#deepdive">阅读深度解析</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="terminal-head">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+          </div>
+          <div class="terminal-body">
+<span class="c-cmt"># 2026-11-25 样本摘要</span>
+<span class="c-key">file</span> sample_0x7f3a.exe
+  PE32+ executable <span class="c-str">(GUI) x86-64</span>
+<span class="c-key">strings</span> -n 8 sample_0x7f3a.exe | grep <span class="c-str">"crackme"</span>
+  <span class="c-str">"crackme_v3_license_check"</span>
+<span class="c-warn">[!] 检测到 UPX 变体壳，建议先脱壳再静态分析</span>
+<span class="c-key">dumpbin</span> /imports sample_0x7f3a.exe | head
+  KERNEL32.dll  <span class="c-str">VirtualAlloc</span>
+  KERNEL32.dll  <span class="c-str">CreateThread</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container layout-portal">
+
+      <!-- 左栏：频道索引 -->
+      <aside class="col-left" aria-label="频道索引">
+        <div class="side-panel">
+          <div class="side-title">频道索引</div>
+          <ul class="channel-list">
+            <li><a href="/#categories">脱壳与反混淆<span class="channel-count">1,204</span></a></li>
+            <li><a href="/#categories">静态分析工具<span class="channel-count">986</span></a></li>
+            <li><a href="/#categories">动态调试与跟踪<span class="channel-count">842</span></a></li>
+            <li><a href="/#categories">漏洞复现与分析<span class="channel-count">713</span></a></li>
+            <li><a href="/#categories">安卓逆向与 Hook<span class="channel-count">668</span></a></li>
+            <li><a href="/#categories">恶意样本分析<span class="channel-count">590</span></a></li>
+            <li><a href="/#categories">授权与加密算法<span class="channel-count">437</span></a></li>
+            <li><a href="/#categories">逆向脚本与插件<span class="channel-count">392</span></a></li>
+            <li><a href="/#categories">固件与嵌入式分析<span class="channel-count">305</span></a></li>
+            <li><a href="/#categories">逆向工程入门路径<span class="channel-count">271</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- 中栏：主内容 -->
+      <div class="col-main">
+
+        <!-- 1. 主题领域概览 -->
+        <section class="section" id="overview" aria-labelledby="overview-title">
+          <div class="section-head">
+            <h2 id="overview-title">软件逆向与破解技术领域概览</h2>
+            <span class="section-sub">共 10 个技术方向</span>
+          </div>
+          <div class="overview-text">
+            <p>软件逆向工程是围绕程序二进制展开的分析工作，核心是通过静态反汇编、动态调试与行为跟踪，还原程序逻辑、保护机制与数据结构。在<strong>中国软件破解联盟论坛</strong>的条目体系中，这一领域被拆分为可独立检索的方向，包括脱壳与反混淆、静态分析工具、动态调试与跟踪、漏洞复现与分析、安卓逆向与 Hook、恶意样本分析、授权与加密算法、逆向脚本与插件、固件与嵌入式分析，以及面向新人的入门路径。</p>
+            <p>当前值得关注的具体内容集中在三个层面。其一是壳与混淆的对抗：UPX 变体、VMProtect 2.x 的 IAT 还原、Themida 虚拟机指令分析都有近两周的讨论记录。其二是工具链的迁移：Ghidra 11 对 Rust 二进制符号恢复的改进、IDA Pro 9 的微码插件生态、x64dbg 的 Python 脚本接口都在持续更新。其三是移动端与嵌入式：Frida 17 对 Android 15 的兼容性适配、基于 QEMU 的固件仿真环境搭建，是 11 月讨论热度最高的两个话题。</p>
+            <p>对刚接触这一领域的读者，建议先建立可执行的判断框架：明确样本平台与文件格式，再判断保护类型，最后选择静态或动态路径。论坛条目中的“工具链”标签与“保护类型”标签可以作为交叉筛选的依据，避免在单一工具上反复消耗时间。</p>
+          </div>
+        </section>
+
+        <!-- 2. 精选内容推荐 -->
+        <section class="section" id="featured" aria-labelledby="featured-title">
+          <div class="section-head">
+            <h2 id="featured-title">精选逆向分析条目</h2>
+            <span class="section-sub">11 月 25 日更新</span>
+          </div>
+          <p class="section-lead">以下条目按分析对象与保护类型组织，每条包含具体样本或工具名称、类型标签与可复现的看点摘要。</p>
+          <div class="card-grid">
+
+            <article class="content-card">
+              <img src="https://picsum.photos/seed/upx-tuoqiao-01/400/300" width="400" height="300" loading="lazy" alt="UPX 变体壳脱壳脚本分析封面">
+              <div class="card-body">
+                <h3 class="card-title">UPX 变体壳手动脱壳与 OEP 定位</h3>
+                <div class="tag-row">
+                  <span class="tag accent">脱壳</span>
+                  <span class="tag">UPX 变体</span>
+                  <span class="tag">OEP 定位</span>
+                </div>
+                <p class="card-desc">针对 11 月新增的 UPX 定制变体样本，记录 ESP 定律定位 OEP 的完整过程，附 32 位与 64 位两份内存转储脚本，并说明如何修复 IAT。</p>
+                <div class="card-meta"><span>评分 9.2</span><span class="heat">热度 3,482</span></div>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img src="https://picsum.photos/seed/ghidra-rust-02/400/300" width="400" height="300" loading="lazy" alt="Ghidra 11 Rust 符号恢复操作界面">
+              <div class="card-body">
+                <h3 class="card-title">Ghidra 11 恢复 Rust 二进制符号</h3>
+                <div class="tag-row">
+                  <span class="tag accent">静态分析</span>
+                  <span class="tag">Ghidra</span>
+                  <span class="tag">Rust</span>
+                </div>
+                <p class="card-desc">利用 Ghidra 11 的 Demangler 插件与函数签名库，还原 Rust release 构建中被裁剪的符号信息，包含 3 个真实样本的前后对照。</p>
+                <div class="card-meta"><span>评分 8.9</span><span class="heat">热度 2,914</span></div>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img src="https://picsum.photos/seed/frida-hook-03/400/300" width="400" height="300" loading="lazy" alt="Frida 17 Android 15 Hook 脚本示例">
+              <div class="card-body">
+                <h3 class="card-title">Frida 17 在 Android 15 上的 Hook 适配</h3>
+                <div class="tag-row">
+                  <span class="tag accent">安卓逆向</span>
+                  <span class="tag">Frida</span>
+                  <span class="tag">Android 15</span>
+                </div>
+                <p class="card-desc">记录 Frida 17 升级后针对 Android 15 的 SELinux 策略调整，包含 Java 层与 Native 层两套 Hook 模板，以及常见注入失败排查清单。</p>
+                <div class="card-meta"><span>评分 9.0</span><span class="heat">热度 2,760</span></div>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img src="https://picsum.photos/seed/vmp-iat-04/400/300" width="400" height="300" loading="lazy" alt="VMProtect IAT 还原分析流程图">
+              <div class="card-body">
+                <h3 class="card-title">VMProtect 2.x IAT 还原实战</h3>
+                <div class="tag-row">
+                  <span class="tag accent">反混淆</span>
+                  <span class="tag">VMProtect</span>
+                  <span class="tag">IAT 重建</span>
+                </div>
+                <p class="card-desc">结合 x64dbg 脚本与 IDAPython，逐步还原被 VMProtect 2.x 加密的导入表，说明如何区分加密指针与合法地址，附还原后校验方法。</p>
+                <div class="card-meta"><span>评分 9.1</span><span class="heat">热度 2,533</span></div>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img src="https://picsum.photos/seed/qemu-firmware-05/400/300" width="400" height="300" loading="lazy" alt="QEMU 固件仿真环境搭建界面">
+              <div class="card-body">
+                <h3 class="card-title">QEMU 固件仿真与符号恢复</h3>
+                <div class="tag-row">
+                  <span class="tag accent">嵌入式</span>
+                  <span class="tag">QEMU</span>
+                  <span class="tag">固件仿真</span>
+                </div>
+                <p class="card-desc">以 MIPS 架构路由器固件为例，演示使用 FirmAE 搭建仿真环境、修复 NVRAM 依赖，并通过 Ghidra 恢复被剥离符号的具体步骤。</p>
+                <div class="card-meta"><span>评分 8.7</span><span class="heat">热度 2,180</span></div>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img src="https://picsum.photos/seed/x64dbg-06/400/300" width="400" height="300" loading="lazy" alt="x64dbg Python 脚本插件调试窗口">
+              <div class="card-body">
+                <h3 class="card-title">x64dbg Python 脚本自动化调试</h3>
+                <div class="tag-row">
+                  <span class="tag accent">动态调试</span>
+                  <span class="tag">x64dbg</span>
+                  <span class="tag">Python 插件</span>
+                </div>
+                <p class="card-desc">使用 x64dbg 的 Python 插件编写自动化断点脚本，覆盖 API 监控、内存搜索与条件断点三组场景，附可直接运行的脚本骨架。</p>
+                <div class="card-meta"><span>评分 8.6</span><span class="heat">热度 1,947</span></div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 3. 最新更新 -->
+        <section class="section" id="updates" aria-labelledby="updates-title">
+          <div class="section-head">
+            <h2 id="updates-title">最新更新与动态</h2>
+            <span class="section-sub">11 月 25 日前后</span>
+          </div>
+          <ul class="update-list">
+            <li class="update-item">
+              <span class="update-time">今天 09:30</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#featured">《UPX 变体壳手动脱壳与 OEP 定位》</a></span>
+                <span class="update-summary"> 补充 64 位样本的 ESP 定律偏移表</span>
+              </div>
+              <span class="update-badge new">新增</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">今天 08:10</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#featured">《Frida 17 在 Android 15 上的 Hook 适配》</a></span>
+                <span class="update-summary"> 更新 SELinux 策略绕过脚本</span>
+              </div>
+              <span class="update-badge new">更新</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">昨天 21:40</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#featured">《VMProtect 2.x IAT 还原实战》</a></span>
+                <span class="update-summary"> 新增 2 个校验失败案例的排查记录</span>
+              </div>
+              <span class="update-badge">分析</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">昨天 16:05</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#featured">《QEMU 固件仿真与符号恢复》</a></span>
+                <span class="update-summary"> 上传 FirmAE 配置模板与 NVRAM 补丁</span>
+              </div>
+              <span class="update-badge">脚本</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">11 月 24 日</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#featured">《x64dbg Python 脚本自动化调试》</a></span>
+                <span class="update-summary"> 新增条件断点与内存搜索示例</span>
+              </div>
+              <span class="update-badge">更新</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">11 月 23 日</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#deepdive">《壳类型对比：压缩壳与虚拟化保护壳》</a></span>
+                <span class="update-summary"> 补充 Themida 3.x 虚拟机指令分析章节</span>
+              </div>
+              <span class="update-badge">深度</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">11 月 22 日</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#featured">《Ghidra 11 恢复 Rust 二进制符号》</a></span>
+                <span class="update-summary"> 增加函数签名库导入步骤说明</span>
+              </div>
+              <span class="update-badge">教程</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">11 月 21 日</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#news">恶意样本分析周报第 47 期</a></span>
+                <span class="update-summary"> 收录 6 个近期活跃的加载器样本</span>
+              </div>
+              <span class="update-badge">周报</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">11 月 20 日</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#categories">安卓逆向与 Hook 频道</a></span>
+                <span class="update-summary"> 新增 14 条 Frida 脚本片段索引</span>
+              </div>
+              <span class="update-badge new">新增</span>
+            </li>
+            <li class="update-item">
+              <span class="update-time">11 月 18 日</span>
+              <div class="update-main">
+                <span class="update-name"><a href="/#deepdive">《授权与加密算法分析路径》</a></span>
+                <span class="update-summary"> 补充 RSA 与 ECC 授权校验的对比表</span>
+              </div>
+              <span class="update-badge">深度</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 4. 分类入口 -->
+        <section class="section" id="categories" aria-labelledby="categories-title">
+          <div class="section-head">
+            <h2 id="categories-title">技术分类入口</h2>
+            <span class="section-sub">按分析方向定位</span>
+          </div>
+          <div class="cat-grid">
+            <a class="cat-item" href="/#categories"><strong>脱壳与反混淆</strong><span>UPX · VMProtect · Themida</span></a>
+            <a class="cat-item" href="/#categories"><strong>静态分析工具</strong><span>IDA Pro · Ghidra · Binary Ninja</span></a>
+            <a class="cat-item" href="/#categories"><strong>动态调试与跟踪</strong><span>x64dbg · OllyDbg · WinDbg</span></a>
+            <a class="cat-item" href="/#categories"><strong>漏洞复现与分析</strong><span>栈溢出 · UAF · 堆喷</span></a>
+            <a class="cat-item" href="/#categories"><strong>安卓逆向与 Hook</strong><span>Frida · Xposed · JADX</span></a>
+            <a class="cat-item" href="/#categories"><strong>恶意样本分析</strong><span>加载器 · 远控 · 挖矿</span></a>
+            <a class="cat-item" href="/#categories"><strong>授权与加密算法</strong><span>RSA · ECC · 序列号校验</span></a>
+            <a class="cat-item" href="/#categories"><strong>逆向脚本与插件</strong><span>IDAPython · x64dbg 插件</span></a>
+          </div>
+        </section>
+
+        <!-- 5. 深度解析 -->
+        <section class="section" id="deepdive" aria-labelledby="deepdive-title">
+          <div class="deep-dive">
+            <h2 id="deepdive-title">深度解析：从壳类型到分析路径的选择</h2>
+            <p>同一份二进制样本，选择静态路径还是动态路径、先处理壳还是先还原符号，往往决定了后续几小时的工作效率。以下从壳类型差异、工具链特性与判定维度三个角度展开，给出可操作的比较框架。</p>
+
+            <h3>压缩壳与虚拟化保护壳的差异</h3>
+            <p>压缩壳以 UPX、ASPack 为代表，核心目标是把原始代码段压缩后映射到内存，运行时解压并跳回原始入口点。这类壳的分析重点在于定位 OEP 与修复导入表，手段相对成熟。虚拟化保护壳以 VMProtect、Themida 为代表，会将原始指令翻译为自定义虚拟指令集，分析难度显著上升，通常需要先提取虚拟机解释器，再逐步还原指令语义。</p>
+            <ul>
+              <li><strong>压缩壳</strong>：可先用 ESP 定律或内存断点定位 OEP，再执行 dump 与 IAT 修复，流程可脚本化。</li>
+              <li><strong>虚拟化壳</strong>：重点在识别 VM Entry 与 VM Exit 位置，建立虚拟寄存器与原生寄存器的映射关系。</li>
+              <li><strong>混合壳</strong>：部分样本先压缩再虚拟化，需要分层处理，先脱压缩层再分析虚拟化层。</li>
+            </ul>
+
+            <h3>静态与动态工具链的配合方式</h3>
+            <p>静态分析工具负责全局结构理解，动态调试工具负责运行时行为验证，两者不是替代关系。以 Ghidra 与 x64dbg 的配合为例，可先在 Ghidra 中定位关键函数与交叉引用，再在 x64dbg 中对目标函数下断点，观察实际参数与返回值，最后回到静态视图修正函数签名。</p>
+            <table class="compare-table">
+              <thead>
+                <tr><th>工具</th><th>典型场景</th><th>局限</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>IDA Pro 9</td><td>大型样本的反汇编与结构重建，插件生态成熟</td><td>商业授权成本较高，团队协作需额外配置</td></tr>
+                <tr><td>Ghidra 11</td><td>开源替代方案，适合脚本化批量分析与协作</td><td>部分壳识别精度弱于 IDA，需手动校正</td></tr>
+                <tr><td>x64dbg</td><td>Windows 平台动态调试，插件与脚本接口灵活</td><td>跨平台支持有限，主要面向 Windows</td></tr>
+                <tr><td>Frida</td><td>移动端与跨平台 Hook，运行时插桩</td><td>受目标进程保护策略影响，注入可能失败</td></tr>
+              </tbody>
+            </table>
+
+            <h3>分析路径的判定维度</h3>
+            <p>面对一个新样本，可按以下顺序判定：先确认文件格式与架构，再判断是否存在壳或混淆，然后评估符号与调试信息是否保留，最后决定投入深度。若样本保留完整符号，静态分析即可覆盖大部分需求；若符号被剥离且存在虚拟化保护，则应规划更长的动态跟踪周期。</p>
+            <ul>
+              <li><strong>格式与架构</strong>：PE、ELF、Mach-O 或固件镜像，决定工具选择与加载方式。</li>
+              <li><strong>保护类型</strong>：压缩壳、虚拟化壳、代码混淆或反调试，决定是否需要先脱壳。</li>
+              <li><strong>符号状态</strong>：是否保留调试符号、是否存在可识别的编译框架特征。</li>
+              <li><strong>分析目标</strong>：还原算法、定位漏洞、提取配置或验证授权，目标不同路径不同。</li>
+            </ul>
+            <p>在实际条目中，这套判定顺序已被固化为“保护类型 + 分析目标”的标签组合，检索时可按标签交叉筛选，减少在无关样本上的试错成本。</p>
+          </div>
+        </section>
+
+        <!-- 6. 体验指南 -->
+        <section class="section" id="guide" aria-labelledby="guide-title">
+          <div class="section-head">
+            <h2 id="guide-title">内容消费与学习路径</h2>
+            <span class="section-sub">按难度递进</span>
+          </div>
+          <div class="steps">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h3>从单一保护类型入手</h3>
+              <p>先集中看压缩壳相关条目，掌握 OEP 定位与 IAT 修复，再过渡到虚拟化保护壳。同一类壳的条目连续阅读，比跨类型跳跃更容易建立手感。</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h3>用工具链标签交叉筛选</h3>
+              <p>确定目标平台后，按“Ghidra + 静态分析”或“x64dbg + 动态调试”组合筛选条目，避免在工具切换上消耗时间，优先复用已熟悉的工具。</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h3>对照样本验证流程</h3>
+              <p>每读完一份分析报告，用同类样本复现一遍关键步骤。能独立定位 OEP 或还原导入表，再进入下一个难度层级。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. FAQ -->
+        <section class="section" id="faq" aria-labelledby="faq-title">
+          <div class="section-head">
+            <h2 id="faq-title">常见问题</h2>
+            <span class="section-sub">围绕具体技术条目</span>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>UPX 壳和 VMProtect 壳的处理流程有什么本质区别？</summary>
+              <div class="faq-answer">UPX 属于压缩壳，重点在定位 OEP 后执行 dump 与 IAT 修复，流程相对固定且可脚本化。VMProtect 属于虚拟化保护壳，原始指令被翻译为虚拟指令，需要先提取虚拟机解释器，再还原指令语义，分析周期明显更长。</div>
+            </details>
+            <details>
+              <summary>第一次接触逆向工程，从哪个条目开始看比较好？</summary>
+              <div class="faq-answer">建议从《UPX 变体壳手动脱壳与 OEP 定位》入手，它覆盖了文件格式判断、断点设置与内存转储三个基础环节。掌握后再看《x64dbg Python 脚本自动化调试》，逐步过渡到动态跟踪。</div>
+            </details>
+            <details>
+              <summary>Ghidra 11 和 IDA Pro 9 在 Rust 二进制分析上差别大吗？</summary>
+              <div class="faq-answer">Ghidra 11 的 Demangler 插件对 Rust 符号恢复有专门优化，适合批量脚本分析；IDA Pro 9 在函数签名库与交互效率上更成熟。两者可配合使用，常见做法是在 Ghidra 中快速定位，再在 IDA 中精细化标注。</div>
+            </details>
+            <details>
+              <summary>Frida 17 在 Android 15 上注入失败通常是什么原因？</summary>
+              <div class="faq-answer">常见原因包括 SELinux 策略限制、目标进程启用了 ptrace 保护，以及 Frida Server 版本与设备架构不匹配。条目中给出了策略调整脚本与架构对照表，可先按清单排查。</div>
+            </details>
+            <details>
+              <summary>恶意样本分析时，静态和动态分析应该先做哪个？</summary>
+              <div class="faq-answer">建议先做静态分析，确认文件格式、导入表与字符串特征，判断是否存在壳或反调试；再进入动态分析验证行为。若样本有强反调试，静态阶段的判定往往决定后续是否值得投入动态跟踪。</div>
+            </details>
+            <details>
+              <summary>固件仿真环境搭建需要哪些基础工具？</summary>
+              <div class="faq-answer">常用组合包括 QEMU、FirmAE、Binwalk 与 Ghidra。条目中以 MIPS 路由器固件为例，演示了固件解包、文件系统提取、仿真启动与 NVRAM 依赖修复的完整流程。</div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 8. 用户评论 -->
+        <section class="section" id="comments" aria-labelledby="comments-title">
+          <div class="section-head">
+            <h2 id="comments-title">社区评论</h2>
+            <span class="section-sub">来自真实分析场景</span>
+          </div>
+          <div class="comment-grid">
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">二进制老张</span><span class="comment-time">今天 10:12</span></div>
+              <p class="comment-body">UPX 变体那篇的 ESP 定律偏移表很实用，64 位样本终于不用每次手动算了。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">Frida_Hooker</span><span class="comment-time">今天 09:47</span></div>
+              <p class="comment-body">Android 15 的 SELinux 策略确实卡了很久，照着脚本改完就能正常注入了，效率提升明显。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">逆向阿飞</span><span class="comment-time">昨天 22:30</span></div>
+              <p class="comment-body">VMProtect 那篇的 IAT 还原思路清晰，但校验失败案例部分还可以再补两个，我遇到的情况没覆盖到。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">Ghidra搬运工</span><span class="comment-time">昨天 20:08</span></div>
+              <p class="comment-body">Rust 符号恢复那篇救了我，release 构建的符号裁剪问题终于有系统性的解法了。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">固件小分队</span><span class="comment-time">昨天 18:44</span></div>
+              <p class="comment-body">FirmAE 配置模板很省事，NVRAM 补丁那段如果能再加一个不同厂商的示例就更好了。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">x64dbg_控</span><span class="comment-time">11 月 24 日 21:15</span></div>
+              <p class="comment-body">Python 脚本骨架直接能跑，条件断点那部分比我之前自己写的稳定不少。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">壳研究笔记</span><span class="comment-time">11 月 24 日 16:02</span></div>
+              <p class="comment-body">压缩壳和虚拟化壳的对比表整理得不错，适合作为新人入门的第一张地图。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">安全分析员L</span><span class="comment-time">11 月 23 日 23:37</span></div>
+              <p class="comment-body">恶意样本周报第 47 期收录的加载器样本，有两个我在野捕获过，特征描述基本吻合。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">安卓逆向小王</span><span class="comment-time">11 月 23 日 14:20</span></div>
+              <p class="comment-body">Frida 脚本片段索引挺方便，不过部分脚本还是 Frida 16 时代的，建议标注兼容版本。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">加密算法迷</span><span class="comment-time">11 月 22 日 19:55</span></div>
+              <p class="comment-body">RSA 与 ECC 授权校验对比那节写得很扎实，实际遇到 ECC 序列号时少走了不少弯路。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">Themida观察者</span><span class="comment-time">11 月 22 日 11:08</span></div>
+              <p class="comment-body">Themida 3.x 虚拟机指令分析章节偏概念，如果能附一段具体的指令还原记录会更有说服力。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="comment-user">新手村磨刀</span><span class="comment-time">11 月 21 日 20:33</span></div>
+              <p class="comment-body">按体验指南的顺序从 UPX 看到 x64dbg，确实比东看一篇西看一篇有效，至少知道下一步学什么了。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. 相关资讯 -->
+        <section class="section" id="news" aria-labelledby="news-title">
+          <div class="section-head">
+            <h2 id="news-title">相关资讯</h2>
+            <span class="section-sub">11 月动态</span>
+          </div>
+          <div class="news-list">
+            <article class="news-item">
+              <img src="https://picsum.photos/seed/news-frida17-01/600/400" width="600" height="400" loading="lazy" alt="Frida 17 版本更新说明配图">
+              <div class="news-body">
+                <h3 class="news-title">Frida 17 正式适配 Android 15 运行时</h3>
+                <div class="news-date">2026-11-25</div>
+                <p class="news-summary">新版调整了注入流程与 SELinux 策略交互方式，社区同步更新了 14 条 Hook 脚本兼容记录。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <img src="https://picsum.photos/seed/news-ghidra11-02/600/400" width="600" height="400" loading="lazy" alt="Ghidra 11 符号恢复功能截图">
+              <div class="news-body">
+                <h3 class="news-title">Ghidra 11 增强 Rust 符号恢复能力</h3>
+                <div class="news-date">2026-11-23</div>
+                <p class="news-summary">Demangler 插件新增对 release 构建裁剪符号的推断逻辑，相关条目已补充前后对照样本。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <img src="https://picsum.photos/seed/news-vmp-03/600/400" width="600" height="400" loading="lazy" alt="VMProtect 保护壳版本更新示意图">
+              <div class="news-body">
+                <h3 class="news-title">VMProtect 2.x 新变种加密导入表方式变化</h3>
+                <div class="news-date">2026-11-21</div>
+                <p class="news-summary">近期样本中 IAT 加密指针出现新的混淆模式，社区同步更新了校验失败的排查清单。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <img src="https://picsum.photos/seed/news-qemu-04/600/400" width="600" height="400" loading="lazy" alt="QEMU 固件仿真环境界面">
+              <div class="news-body">
+                <h3 class="news-title">FirmAE 发布 MIPS 固件仿真兼容性补丁</h3>
+                <div class="news-date">2026-11-19</div>
+                <p class="news-summary">补丁修复了部分路由器固件在仿真启动阶段的 NVRAM 依赖问题，嵌入式频道已更新配置模板。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <img src="https://picsum.photos/seed/news-malware-05/600/400" width="600" height="400" loading="lazy" alt="恶意样本分析周报封面">
+              <div class="news-body">
+                <h3 class="news-title">恶意样本分析周报第 47 期发布</h3>
+                <div class="news-date">2026-11-18</div>
+                <p class="news-summary">本期收录 6 个活跃加载器样本，重点分析其 API 调用序列与内存加载特征。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <img src="https://picsum.photos/seed/news-ida9-06/600/400" width="600" height="400" loading="lazy" alt="IDA Pro 9 微码插件界面">
+              <div class="news-body">
+                <h3 class="news-title">IDA Pro 9 微码插件生态持续扩展</h3>
+                <div class="news-date">2026-11-16</div>
+                <p class="news-summary">新增多个针对反混淆与指令级分析的插件，静态分析频道已整理插件索引与使用说明。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 10. 相关推荐 -->
+        <section class="section" id="related" aria-labelledby="related-title">
+          <div class="section-head">
+            <h2 id="related-title">延伸方向与相关条目</h2>
+            <span class="section-sub">按主题标签索引</span>
+          </div>
+          <div class="tag-index">
+            <a href="/#featured">UPX 变体脱壳</a>
+            <a href="/#featured">Themida 虚拟机分析</a>
+            <a href="/#featured">IDAPython 脚本编写</a>
+            <a href="/#featured">Android Native Hook</a>
+            <a href="/#featured">PE 导入表修复</a>
+            <a href="/#featured">ELF 符号恢复</a>
+            <a href="/#featured">固件文件系统提取</a>
+            <a href="/#featured">序列号校验算法</a>
+          </div>
+        </section>
+
+        <!-- 11. 补充板块：热门榜单 -->
+        <section class="section" id="ranking" aria-labelledby="ranking-title">
+          <div class="section-head">
+            <h2 id="ranking-title">本周热门条目榜</h2>
+            <span class="section-sub">按 7 日热度排序</span>
+          </div>
+          <div class="side-panel" style="padding: 4px 14px;">
+            <table class="rank-table">
+              <thead>
+                <tr><th>排名</th><th>条目名称</th><th>类型</th><th>热度</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="rank-no">1</td><td>UPX 变体壳手动脱壳与 OEP 定位</td><td>脱壳</td><td>3,482</td></tr>
+                <tr><td class="rank-no">2</td><td>Frida 17 在 Android 15 上的 Hook 适配</td><td>安卓逆向</td><td>2,914</td></tr>
+                <tr><td class="rank-no">3</td><td>VMProtect 2.x IAT 还原实战</td><td>反混淆</td><td>2,760</td></tr>
+                <tr><td class="rank-no">4</td><td>Ghidra 11 恢复 Rust 二进制符号</td><td>静态分析</td><td>2,533</td></tr>
+                <tr><td class="rank-no">5</td><td>QEMU 固件仿真与符号恢复</td><td>嵌入式</td><td>2,180</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 右栏：辅助 -->
+      <aside class="col-right" aria-label="辅助信息">
+        <div class="side-panel">
+          <div class="side-title">本周热榜</div>
+          <ol class="hot-list">
+            <li><a href="/#featured">UPX 变体壳手动脱壳与 OEP 定位</a></li>
+            <li><a href="/#featured">Frida 17 在 Android 15 上的 Hook 适配</a></li>
+            <li><a href="/#featured">VMProtect 2.x IAT 还原实战</a></li>
+            <li><a href="/#featured">Ghidra 11 恢复 Rust 二进制符号</a></li>
+            <li><a href="/#featured">QEMU 固件仿真与符号恢复</a></li>
+          </ol>
+        </div>
+        <div class="side-panel">
+          <div class="side-title">工具版本速查</div>
+          <ul class="hot-list" style="list-style: none; padding: 0;">
+            <li style="display: flex; justify-content: space-between;"><span>Ghidra</span><span style="color: var(--accent-2);">11.0.2</span></li>
+            <li style="display: flex; justify-content: space-between;"><span>IDA Pro</span><span style="color: var(--accent-2);">9.0</span></li>
+            <li style="display: flex; justify-content: space-between;"><span>x64dbg</span><span style="color: var(--accent-2);">2026.11</span></li>
+            <li style="display: flex; justify-content: space-between;"><span>Frida</span><span style="color: var(--accent-2);">17.1.0</span></li>
+            <li style="display: flex; justify-content: space-between;"><span>FirmAE</span><span style="color: var(--accent-2);">1.4</span></li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="side-title">近期条目</div>
+          <ul class="hot-list" style="list-style: none; padding: 0;">
+            <li><a href="/#updates">UPX 64 位样本 ESP 偏移表</a></li>
+            <li><a href="/#updates">Frida SELinux 策略绕过脚本</a></li>
+            <li><a href="/#updates">VMProtect 校验失败案例</a></li>
+            <li><a href="/#updates">FirmAE NVRAM 补丁</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/#top" aria-label="返回顶部">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="#06132b" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M8 12l2.5 2.5L16 9" stroke="#06132b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">中国软件破解联盟论坛</span>
+          </a>
+          <p class="footer-desc">面向软件逆向工程与安全分析的技术社区，沉淀脱壳脚本、调试笔记、漏洞复现与样本分析记录。</p>
+        </div>
+        <div class="footer-col">
+          <h4>技术频道</h4>
+          <ul>
+            <li><a href="/#categories">脱壳与反混淆</a></li>
+            <li><a href="/#categories">静态分析工具</a></li>
+            <li><a href="/#categories">动态调试与跟踪</a></li>
+            <li><a href="/#categories">安卓逆向与 Hook</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>内容板块</h4>
+          <ul>
+            <li><a href="/#featured">精选条目</a></li>
+            <li><a href="/#deepdive">深度解析</a></li>
+            <li><a href="/#guide">体验指南</a></li>
+            <li><a href="/#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>社区</h4>
+          <ul>
+            <li><a href="/#comments">用户评论</a></li>
+            <li><a href="/#news">相关资讯</a></li>
+            <li><a href="/#ranking">热门榜单</a></li>
+            <li><a href="/#overview">领域概览</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>内容为技术研究与学习交流用途，条目信息以实际样本与工具版本为准。</span>
+        <span>© 2026 中国软件破解联盟论坛 · 社区内容整理</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var input = document.getElementById('site-search');
+      var feedback = document.getElementById('search-feedback');
+      if (!input || !feedback) return;
+      var index = [];
+      document.querySelectorAll('h2, h3, .card-title, .update-name, .cat-item strong, .news-title, .comment-user, summary, .tag-index a').forEach(function (el) {
+        var text = (el.textContent || '').trim();
+        if (text) index.push({ text: text.toLowerCase(), el: el });
+      });
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        if (!q) {
+          feedback.classList.remove('show');
+          feedback.textContent = '';
+          return;
+        }
+        var hits = index.filter(function (item) { return item.text.indexOf(q) !== -1; });
+        if (hits.length === 0) {
+          feedback.textContent = '未找到与「' + input.value.trim() + '」相关的内容，试试“UPX”“Frida”“VMProtect”。';
+        } else {
+          feedback.textContent = '找到 ' + hits.length + ' 条相关内容：' + hits.slice(0, 3).map(function (h) { return h.el.textContent.trim(); }).join(' / ');
+        }
+        feedback.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+                                                                                                                                               </html>
